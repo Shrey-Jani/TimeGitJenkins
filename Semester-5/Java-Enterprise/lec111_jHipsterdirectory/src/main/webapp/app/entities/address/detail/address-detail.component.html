@@ -1,0 +1,54 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (address(); as addressRef) {
+      <div>
+        <h2 data-cy="addressDetailsHeading"><span jhiTranslate="lec111JHipsterdirectoryApp.address.detail.title">Address</span></h2>
+
+        <hr />
+
+        <jhi-alert-error></jhi-alert-error>
+
+        <jhi-alert></jhi-alert>
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="lec111JHipsterdirectoryApp.address.id">Id</span></dt>
+          <dd>
+            <span>{{ addressRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="lec111JHipsterdirectoryApp.address.street">Street</span></dt>
+          <dd>
+            <span>{{ addressRef.street }}</span>
+          </dd>
+          <dt><span jhiTranslate="lec111JHipsterdirectoryApp.address.city">City</span></dt>
+          <dd>
+            <span>{{ addressRef.city }}</span>
+          </dd>
+          <dt><span jhiTranslate="lec111JHipsterdirectoryApp.address.provinceOrState">Province Or State</span></dt>
+          <dd>
+            <span>{{ addressRef.provinceOrState }}</span>
+          </dd>
+          <dt><span jhiTranslate="lec111JHipsterdirectoryApp.address.country">Country</span></dt>
+          <dd>
+            <span>{{ addressRef.country }}</span>
+          </dd>
+          <dt><span jhiTranslate="lec111JHipsterdirectoryApp.address.student">Student</span></dt>
+          <dd>
+            @if (address()!.student) {
+              <div>
+                <a [routerLink]="['/student', address()!.student?.id, 'view']">{{ addressRef.student?.id }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/address', addressRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

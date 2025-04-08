@@ -1,0 +1,19 @@
+{
+  "annotations": {
+    "changelogDate": "20250327224157"
+  },
+  "applications": "*",
+  "fields": [
+    {
+      "fieldName": "id",
+      "fieldType": "Long"
+    },
+    {
+      "fieldName": "phone",
+      "fieldType": "String"
+    }
+  ],
+  "name": "Phone",
+  "relationships": [],
+  "searchEngine": "no"
+}

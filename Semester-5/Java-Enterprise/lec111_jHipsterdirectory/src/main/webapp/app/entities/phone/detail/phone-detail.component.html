@@ -1,0 +1,42 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (phone(); as phoneRef) {
+      <div>
+        <h2 data-cy="phoneDetailsHeading"><span jhiTranslate="lec111JHipsterdirectoryApp.phone.detail.title">Phone</span></h2>
+
+        <hr />
+
+        <jhi-alert-error></jhi-alert-error>
+
+        <jhi-alert></jhi-alert>
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="lec111JHipsterdirectoryApp.phone.id">Id</span></dt>
+          <dd>
+            <span>{{ phoneRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="lec111JHipsterdirectoryApp.phone.phone">Phone</span></dt>
+          <dd>
+            <span>{{ phoneRef.phone }}</span>
+          </dd>
+          <dt><span jhiTranslate="lec111JHipsterdirectoryApp.phone.student">Student</span></dt>
+          <dd>
+            @if (phone()!.student) {
+              <div>
+                <a [routerLink]="['/student', phone()!.student?.id, 'view']">{{ phoneRef.student?.id }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/phone', phoneRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>
